@@ -26,14 +26,16 @@
   footer { margin-top: 3rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 aside{border-left:4px solid var(--accent);padding:.5rem 1rem;margin:1rem 0;background:var(--note-bg)}aside.warn{border-color:var(--warn);background:var(--warn-bg)}.sum{font-size:1.1rem}.note{color:var(--muted);font-size:.85em}.stamp{margin:2rem 0 0;font:.85rem var(--mono);color:var(--muted)}.stamp b{color:var(--accent);letter-spacing:.04em}</style></head>
 <body><div class="kb"><header><a class="crumb" href="/kb">support desk · kb</a><h1>#4471 split · three problems, not one</h1>
-<p class="meta"><span>owner <b>dreyu22</b></span><span class="status closed">closed</span><span>reviewed 2026-12-09 · 0 days ago</span></p></header>
+<p class="meta"><span>owner <b>dreyu22</b></span><span class="status open">open</span><span>reviewed 2026-12-09 · 0 days ago</span></p></header>
 <main>
 <a href="/kb/incidents/4471">#4471</a> is marked <em>known: one issue, one fix queued</em>. It is not one issue.
 The desk merged every report by subject line (<a href="/kb/decisions/0001-dedupe-by-subject">decision 0001</a>),
 so reports about different bugs ended up in one ticket. Read by cause, they split into three
 problems, and each now has a ticket of its own.
-<aside class="warn">Fixing the parser does not close #4471. The booking-v3 form hint and the one-day move are
-separate bugs with separate fixes. Track each on its own ticket below.</aside>
+<aside class="warn">#4471 was closed on 05 Oct with the parser fixed. That does not cover every report in it: the
+booking-v3 hint is a won't-fix, and the one-day move is still open. Track each on its own ticket below.</aside>
+<h2>Engineering update</h2>
+<ul><li><strong><code>parser</code></strong>: fixed by <code>fix(dates): parse dd/mm for eu locales</code>. Ticket closed as completed.</li><li><strong><code>hint</code></strong>: won't fix; the booking-v3 form is retired. Ticket closed as not planned.</li><li><strong><code>move</code></strong>: not covered by either. Ticket stays open.</li></ul>
 <h2>The problems</h2>
 <p class="sum"><strong>412</strong> reports merged into #4471 (427 rows in the export; repeats counted once) · <strong>3</strong> problems</p><table><thead><tr><th>problem</th><th>reports</th><th>tenants</th><th>seen</th><th>ticket</th></tr></thead><tbody><tr><td>Shared parser reads day-first dates month first <code>parser</code></td><td>379</td><td>11</td><td>2026-04-01 → 2026-10-04</td><td><a href="https://github.com/dreyu22/kb-4471/issues/1">#1</a></td></tr><tr><td>booking-v3 form hint says MM/DD/YYYY to day-first tenants <code>hint</code></td><td>33</td><td>3</td><td>2026-04-17 → 2026-09-22</td><td><a href="https://github.com/dreyu22/kb-4471/issues/2">#2</a></td></tr><tr><td>Bookings shift by one day (time zone), not a swap <code>move</code></td><td>5</td><td>5</td><td>2026-04-02 → 2026-10-04</td><td><a href="https://github.com/dreyu22/kb-4471/issues/3">#3</a></td></tr></tbody></table><p class="note">The 5 one-day moves are also counted under the cause they are filed by, as the desk counts them.</p>
 <ul><li><strong><code>parser</code></strong>: the shared parser reads every date month first. Every tenant on file writes the

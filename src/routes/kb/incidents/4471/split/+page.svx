@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 split · three problems, not one'
 owner: dreyu22
-status: closed
+status: open
 reviewed: 2026-12-09
 signature: dreyu22
 ---
@@ -25,9 +25,15 @@ so reports about different bugs ended up in one ticket. Read by cause, they spli
 problems, and each now has a ticket of its own.
 
 <Callout kind="warn">
-Fixing the parser does not close #4471. The booking-v3 form hint and the one-day move are
-separate bugs with separate fixes. Track each on its own ticket below.
+#4471 was closed on 05 Oct with the parser fixed. That does not cover every report in it: the
+booking-v3 hint is a won't-fix, and the one-day move is still open. Track each on its own ticket below.
 </Callout>
+
+## Engineering update
+
+- **`parser`**: fixed by `fix(dates): parse dd/mm for eu locales`. Ticket closed as completed.
+- **`hint`**: won't fix; the booking-v3 form is retired. Ticket closed as not planned.
+- **`move`**: not covered by either. Ticket stays open.
 
 ## The problems
 
