@@ -1,6 +1,7 @@
 // Ticket #4471 split into its problems. causes.ts says which bug a report belongs to by tenant;
 // desk-notes.json says which reports the desk read as a one-day move. A one-day move is not a
-// month/day swap, so it is its own problem here, not a footnote under `parser`.
+// month/day swap, so it is its own problem with its own ticket; like CauseTable, its reports still
+// count under the cause they are filed by.
 import { groupByCause, uniqueById, type Cause, type Report, type Tenant } from '#lib/kb/causes';
 
 export type Problem = Cause | 'move';
@@ -20,11 +21,12 @@ export function splitTicket(
   oneDayMove: readonly string[],
 ): { merged: number; rows: number; groups: ProblemGroup[] } {
   const merged = uniqueById(all).filter((r) => r.mergedInto === ticket);
-  const moved = merged.filter((r) => oneDayMove.includes(r.id));
-  const rest = merged.filter((r) => !oneDayMove.includes(r.id));
-  const groups: ProblemGroup[] = groupByCause(rest, tenantOf).map((g) => ({
+  // Counted the desk's way (CauseTable): every report stays under the cause it is filed by.
+  const groups: ProblemGroup[] = groupByCause(merged, tenantOf).map((g) => ({
     problem: g.cause, reports: g.reports, tenants: g.tenants, firstSeen: g.firstSeen, lastSeen: g.lastSeen,
   }));
+  // The one-day moves get their own row and ticket; they are also counted under the cause they are filed by.
+  const moved = merged.filter((r) => oneDayMove.includes(r.id));
   if (moved.length) {
     const days = moved.map((r) => r.receivedAt.slice(0, 10)).sort();
     groups.push({ problem: 'move', reports: moved, tenants: new Set(moved.map((r) => r.tenant)).size, firstSeen: days[0], lastSeen: days[days.length - 1] });

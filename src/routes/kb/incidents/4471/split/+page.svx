@@ -40,8 +40,8 @@ separate bugs with separate fixes. Track each on its own ticket below.
   booking-v3 tenants. A parser fix leaves it broken.
 - **`move`**: the date moves by one day, not a swap: Tuesday shown as Monday, one city gets a
   different day than another for the same meeting. The desk noted these
-  (`desk-notes.json`, `oneDayMove`) but filed them under `parser`. It looks like a time-zone
-  bug.
+  (`desk-notes.json`, `oneDayMove`) but filed them under `parser`, where they are still counted. It
+  looks like a time-zone bug.
 
 ## How the count was made
 
@@ -49,7 +49,7 @@ separate bugs with separate fixes. Track each on its own ticket below.
   id, one report (`uniqueById`).
 - Cause from the tenant, not from intake: `causes.ts` decides by the tenant's locale and booking
   form. The intake tag is a guess from the browser and is wrong for a fair share of these reports.
-- One-day moves taken out of `parser` by the desk's own notes.
+- One-day moves from the desk's own notes get their own ticket. They stay counted under `parser`, where they are filed, as the desk's cause table counts them.
 
 ## For the desk
 

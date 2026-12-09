@@ -32,7 +32,12 @@
   </tbody>
 </table>
 
+{#each split.groups.filter((g) => g.problem === 'move') as g (g.problem)}
+  <p class="note">The {g.reports.length} one-day moves are also counted under the cause they are filed by, as the desk counts them.</p>
+{/each}
+
 <style>
   .sum { font-size: 1.1rem; }
+  .note { color: var(--muted); font-size: 0.85em; }
   .none { color: var(--warn); font-weight: 600; }
 </style>
