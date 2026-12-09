@@ -4,7 +4,7 @@ title: '#4471 split · three problems, not one'
 owner: dreyu22
 status: open
 reviewed: 2026-12-09
-signature: dreyu22
+signature: 'v1.eyJzdG9yeSI6Im9mZiIsInN1YiI6IjM1ODciLCJhdWQiOiJjaGFsbGVuZ2U6d2hhdC1pdC1zaG93cyIsImlhdCI6MTc5NjgyNjI3OCwiZXhwIjoxNzk2OTEyNjc4fQ.bdFHl4YX46bFDxRVQR5rN4E8Q6Ryo_u217ASr_SViq0'
 ---
 
 <script>
