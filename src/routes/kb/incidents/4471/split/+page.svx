@@ -1,0 +1,60 @@
+---
+layout: runbook
+title: '#4471 split · three problems, not one'
+owner: dreyu22
+status: open
+reviewed: 2026-12-09
+signature: dreyu22
+---
+
+<script>
+  import ProblemTable from '#lib/kb/ProblemTable.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+
+  const issues = {
+    parser: 'https://github.com/dreyu22/kb-4471/issues/1',
+    hint: 'https://github.com/dreyu22/kb-4471/issues/2',
+    move: 'https://github.com/dreyu22/kb-4471/issues/3',
+  };
+</script>
+
+[#4471](/kb/incidents/4471) is marked *known: one issue, one fix queued*. It is not one issue.
+The desk merged every report by subject line ([decision 0001](/kb/decisions/0001-dedupe-by-subject)),
+so reports about different bugs ended up in one ticket. Read by cause, they split into three
+problems, and each now has a ticket of its own.
+
+<Callout kind="warn">
+Fixing the parser does not close #4471. The booking-v3 form hint and the one-day move are
+separate bugs with separate fixes. Track each on its own ticket below.
+</Callout>
+
+## The problems
+
+<ProblemTable ticket={4471} {issues} />
+
+- **`parser`**: the shared parser reads every date month first. Every tenant on file writes the
+  day first, so day and month swap (7 April → 4 July), through app, email and the booking-v2 form.
+- **`hint`**: booking-v3 prints `MM/DD/YYYY` under its date field. People at day-first tenants
+  type month first, as told, and the form reads the date day first. Only the `form` channel of
+  booking-v3 tenants. A parser fix leaves it broken.
+- **`move`**: the date moves by one day, not a swap: Tuesday shown as Monday, one city gets a
+  different day than another for the same meeting. The desk noted these
+  (`desk-notes.json`, `oneDayMove`) but filed them under `parser`. It looks like a time-zone
+  bug.
+
+## How the count was made
+
+- Repeats removed: the ticket export overlaps between pages, so some reports appear twice. One
+  id, one report (`uniqueById`).
+- Cause from the tenant, not from intake: `causes.ts` decides by the tenant's locale and booking
+  form. The intake tag is a guess from the browser and is wrong for a fair share of these reports.
+- One-day moves taken out of `parser` by the desk's own notes.
+
+## For the desk
+
+- Subject lines do not tell causes apart: 10 of the 12 subject lines turn up under more than one problem. Until
+  0001 is replaced, check the tenant and channel before you merge into a date ticket.
+- Merge new reports into the ticket for their problem, not into #4471.
+
+<RenderStamp {signature} />
